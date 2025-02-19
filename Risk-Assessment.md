@@ -1,7 +1,3 @@
-## Risk Assessment
-
-***
-
 | Risk                         | Impact | Likelihood | Mitigation                                            | Description                                                                                                                                     |
 | ---------------------------- | ------ | ---------- | ----------------------------------------------------- | -----------------------------------------------------                                                                                           |
 | Admin Unavailability         | High   | Medium     | Implement backup admin system and automated approvals | If the admin is unavailable during critical times, system operations such as approving artist profiles or handling urgent issues may be delayed |
