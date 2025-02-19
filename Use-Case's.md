@@ -1,11 +1,9 @@
-## Use-Case UML
+## UML
 ![Use Case UML](https://i.ibb.co/JwrjvmHM/Use-Case-UML.jpg)
 
 ***
 
-## Use Cases
-
-### Artist Use Cases
+## Artist Use Cases
 
 **1. Login**
 
@@ -36,7 +34,7 @@
 
 ***
 
-### Administrator Use Cases
+## Administrator Use Cases
 
 **1. Login**
 
