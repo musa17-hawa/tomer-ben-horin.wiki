@@ -5,7 +5,7 @@
 ***
 
 ## Artist Use Cases
-* [Use Cases for Artist.docx](https://github.com/user-attachments/files/18867283/Use.Case.Template.for.the.Artist.docx)
+* [Final Use Case Template for the Artist.docx](https://github.com/user-attachments/files/19041118/Final.Use.Case.Template.for.the.Artist.docx)
 
 ***
 
