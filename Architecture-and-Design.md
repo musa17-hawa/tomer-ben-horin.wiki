@@ -1,5 +1,4 @@
-# Architecture and Design – Tomer Ben Horin Project
-
+# 🖼️ Architecture and Design – Tomer Ben Horin Artist Management System
 ## 📘 System Overview
 
 The **Tomer Ben Horin Project** employs a robust three-tier architecture consisting of:
@@ -16,22 +15,50 @@ This separation enables modularity, facilitates debugging, improves system secur
 
 ### 📱 Application Layer
 
-The application interface is a **React Native mobile app**, accessible to general users and admin staff. It includes:
-
-#### ➤ User Interface
-
-- **Class Viewing Module**: Browse available classes by date or instructor.
-- **Event Registration Module**: Register for classes or workshops with real-time feedback.
-- **Feedback Submission Module**: Send feedback or complaints through a form.
-- **Notifications Module**: Receive updates about events or booking statuses.
+The application supports **two primary user roles**:
 
 #### ➤ Admin Interface
 
-- **Session Management**: Create, approve, or cancel class sessions.
-- **User Management**: View user data and registration history.
-- **Complaint Handling**: View and update the status of submitted complaints.
+- **Dashboard**: View and manage all exhibitions, with search/filter capabilities.
+- **Create New Exhibition**:
+  - Title
+  - Location and address
+  - Assigned artists (from existing artist database)
+  - Opening/Closing dates
+  - Gallery upload: each artwork includes:
+    - Image
+    - Size (e.g., 50x70)
+    - Technique
+    - Title
+    - Artist (linked from DB)
+    - Phone
+    - Serial number (auto-generated)
+- **Edit Exhibition Page**:
+  - Full content editing
+  - Add more artworks
+- **Artist Profile Management**:
+  - View all registered artists
+  - Edit artist details
+- **Data Export**:
+  - Artist profile as styled PDF
+  - Label list per exhibition
+  - Artwork summary table per exhibition (with thumbnails)
 
-> **Note**: React Native and Firebase integration allows real-time data updates. State management uses tools like Redux or Context API. Navigation between screens follows stack or tab navigator patterns.
+#### ➤ Artist Interface
+
+- **Exhibition View**:
+  - See only exhibitions they are associated with
+  - View full exhibition content and artwork gallery
+- **Registration Page**:
+  - Self-registration form:
+    - Full name
+    - Phone
+    - Email
+    - Profile picture
+    - Address
+    - Artist bio
+- **Profile Page**:
+  - View/edit own profile
 
 ---
 
@@ -41,15 +68,15 @@ The **backend** is developed in **Node.js** with **Express**, using **JWT** for 
 
 #### 🔐 Authentication Module
 
-- Admin login and session creation
-- JWT token validation and session handling
+- Admin login and exhibition creation
+- JWT token validation and exhibition handling
 - Secure role-based access control
 
-#### 📆 Session Management Module
+#### 📆 Exhibition Management Module
 
-- Create/update/delete sessions
-- Manage instructor schedules
-- Handle user session bookings
+- Create/update/delete exhibition 
+- Manage exhibition schedules
+- Handle user exhibition bookings
 
 #### 📥 Registration Module
 
@@ -74,40 +101,50 @@ The **backend** is developed in **Node.js** with **Express**, using **JWT** for 
 
 Uses **Firestore (NoSQL)** to manage and store documents efficiently in the following structure:
 
-#### 🔹 Users Collection
+### 🔹 Exhibitions Collection
 
-- `name`: Full name
-- `email`: Email address
-- `role`: user/admin
-- `createdAt`: Timestamp
+- `title`, `location`, `address`
+- `artists`: array of references
+- `startDate`, `endDate`
+- `createdAt`
 
-#### 🔹 Sessions Collection
+### 🔹 Artworks Collection
 
-- `instructor`: Instructor name
-- `date`: Session date
-- `time`: Time of day
-- `status`: confirmed/pending/cancelled
-- `createdAt`: Timestamp
+- `image`
+- `size`
+- `technique`
+- `title`
+- `artistId`: reference to Artists
+- `phone`
+- `serialNumber`: auto-generated
+- `exhibitionId`: reference
 
-#### 🔹 Registrations Collection
+### 🔹 Artists Collection
 
-- `userId`: Ref to Users
-- `sessionId`: Ref to Sessions
-- `reason`: Why attending
-- `isConfirmed`: Boolean
-- `createdAt`: Timestamp
-
-#### 🔹 News Collection
-
-- `title`, `body`, `image`, `publishedAt`
-
-#### 🔹 Complaints Collection
-
-- `userId`, `email`, `description`, `images`, `isResolved`, `createdAt`
-
-> **Note**: Firestore's flexibility supports evolving schemas and real-time updates.
+- `name`, `phone`, `email`, `profileImage`, `address`, `bio`
+- `createdAt`
 
 ---
+
+## 🖨️ Export Functions
+
+### PDF Exports
+
+- **Artist Profile PDF** – Styled profile based on artist’s data
+- **Label List** – Based on exhibition, includes:
+  - Artist name
+  - Artwork name
+  - Phone number
+  - Email
+- **Artwork Summary Sheet** – Gallery of artworks in an exhibition including:
+  - Images
+  - Titles
+  - Metadata in tabular form
+
+> Templates are pre-defined for all export types.
+
+---
+
 
 ## 🔁 Data Flow Diagram
 
@@ -127,7 +164,7 @@ graph TD
 ```mermaid
 erDiagram
   USERS ||--o{ REGISTRATIONS : contains
-  SESSIONS ||--o{ REGISTRATIONS : includes
+  exhibition ||--o{ REGISTRATIONS : includes
   USERS ||--o{ COMPLAINTS : submits
   USERS ||--o{ NEWS : posts
 
@@ -139,7 +176,7 @@ erDiagram
     timestamp createdAt
   }
 
-  SESSIONS {
+  EXHIBITION {
     string id PK
     string instructor
     date date
@@ -151,10 +188,10 @@ erDiagram
   REGISTRATIONS {
     string id PK
     string userId FK
-    string sessionId FK
+    string exhibition Id
     string reason
     boolean isConfirmed
-    timestamp createdAt
+    timestamp createdAt time
   }
 
   COMPLAINTS {
@@ -180,7 +217,7 @@ erDiagram
 
 ## 🕓 Sequence Diagrams
 
-### Admin Adding New Sessions or News
+### Admin Adding New Exhibition or News
 
 ```mermaid
 sequenceDiagram
@@ -189,14 +226,14 @@ sequenceDiagram
   participant API
   participant DB
 
-  Admin->>App: Fill in form (session/news)
-  App->>API: POST /addSession or /addNews
+  Admin->>App: Fill in form (exhibition/news)
+  App->>API: POST /addExhibition or /addNews
   API->>DB: Store in Firestore
   DB-->>API: Confirm write
   API-->>App: Success message
 ```
 
-### User Registers for a Session
+### User Registers for a Exhibition
 
 ```mermaid
 sequenceDiagram
@@ -205,19 +242,15 @@ sequenceDiagram
   participant API
   participant DB
 
-  User->>App: Select Session and Register
+  User->>App: Select Exhibition and Register
   App->>API: POST /register
   API->>DB: Save registration entry
   DB-->>API: Confirm save
   API-->>App: Show confirmation
 ```
 
----
-
 ## ✅ Conclusion
 
-This system provides a highly maintainable, scalable, and secure environment tailored for managing sessions, registrations, and feedback for **Tomer Ben Horin's** educational initiatives. With clear separation of responsibilities, use-case-driven architecture, and real-time capabilities via Firebase, the app ensures a responsive and efficient user experience.
+This updated system allows efficient management of exhibitions and artists through a responsive, scalable platform. Administrators can manage content and data-rich exhibitions, while artists can register and participate independently. All data can be exported in styled formats for offline use and print.
 
----
-
-_Last updated: 2025-04-22
+2025-04-22
