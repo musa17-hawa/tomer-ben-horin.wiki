@@ -1,0 +1,7 @@
+# User Profile – Test Cases
+
+| Test ID | Test Description                          | Precondition               | Test Steps                                                                 | Test Data (Inputs)                         | Expected Results                                                                 | Pass/Fail |
+|---------|--------------------------------------------|----------------------------|----------------------------------------------------------------------------|--------------------------------------------|---------------------------------------------------------------------------------|-----------|
+| TC-001  | Validation error when submitting empty form | User is logged in          | 1. Navigate to profile page<br>2. Clear all input fields<br>3. Click "Save changes" | Empty fields: name, bio, email, subject, place | Error messages are shown on required fields<br>No data saved<br>No Firestore call | Pass      |
+| TC-002  | Upload and save new profile image          | User is logged in          | 1. Select a new image file<br>2. Click "Save changes"                      | Valid image file (photo.jpg)               | Image preview updates<br>Image is uploaded<br>Firestore is updated<br>Success msg | Pass      |
+| TC-003  | Export profile as PDF                      | User has completed profile | 1. Navigate to profile page<br>2. Click "Download as PDF"                  | Filled profile data                        | A PDF file is downloaded with profile content<br>No error message                 | Pass      |
