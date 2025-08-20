@@ -1,8 +1,10 @@
 # Documents
 ## Use Case UML Diagram
-* [Use Case UML Diagram.pdf](https://github.com/user-attachments/files/18867344/Use.case.diagram.3.pdf)
 
 <img width="619" height="786" alt="image" src="https://github.com/user-attachments/assets/5e696ce1-3d1e-416a-8a67-048b7460fbbe" />
+
+* [Use Case UML Diagram.pdf](https://github.com/user-attachments/files/18867344/Use.case.diagram.3.pdf)
+
 
 
 ***
@@ -169,10 +171,193 @@ The system verifies whether exhibitions are open before allowing registration.
 
 ***
 
-## Admin Use Cases
-* [Use Cases For Admin.pdf](https://github.com/user-attachments/files/18867282/Use_Cases_Document_for_Admins.pdf)
+# 🛠️ Admin Use Cases
+
+## 1. Log In
+**Brief Description:**  
+Admins log in using their credentials to access the system and manage exhibitions, artists, and related data.
+
+**Actors:**  
+- Admin  
+- System  
+
+**Preconditions:**  
+- The admin has an existing account.  
+- The system is online and available.  
+
+**Basic Flow:**  
+1. Admin navigates to the login page.  
+2. Admin enters email/phone and password.  
+3. System verifies credentials.  
+4. If valid, system grants access to the admin dashboard.  
+
+**Alternate Flows:**  
+- If the admin forgets their password, they can request a password reset.  
+
+**Exception Flows:**  
+- Invalid credentials → error message.  
+
+**Postconditions:**  
+- Admin is successfully logged in and has access to the dashboard.  
+
+---
+
+## 2. Export Artist List
+**Brief Description:**  
+Admins can export a list of registered artists in various formats for documentation or reporting.  
+
+**Actors:**  
+- Admin  
+- System  
+
+**Preconditions:**  
+- Admin is logged in.  
+- Artist records exist in the system.  
+
+**Basic Flow:**  
+1. Admin navigates to **Export Artist List**.  
+2. System shows available formats (e.g., XLSX).  
+3. Admin selects format and initiates export.  
+4. System generates file and provides download link.  
+
+**Alternate Flows:**  
+- Admin applies filters to export only specific artist data.  
+
+**Exception Flows:**  
+- If no artist records exist, system shows an error message.  
+
+**Postconditions:**  
+- Artist list is successfully exported and available for download.  
+
+---
+
+## 3. Get Notifications
+**Brief Description:**  
+Admins receive notifications about new registrations, submissions, and system alerts.  
+
+**Actors:**  
+- Admin  
+- System  
+
+**Preconditions:**  
+- Admin is logged in.  
+
+**Basic Flow:**  
+1. System detects relevant event (e.g., new registration, artwork submission).  
+2. System generates and stores notification.  
+3. System sends notification via email.  
+4. Admin receives notification.  
+
+**Alternate Flows:**  
+- Admin enables/disables specific notification types.  
+
+**Exception Flows:**  
+- If delivery fails, the system retries later.  
+
+**Postconditions:**  
+- Admin is informed of important system updates.  
+
+---
+
+## 4. Edit Exported Artist File
+**Brief Description:**  
+Admins can edit the exported artist file before further use.  
+
+**Actors:**  
+- Admin  
+- System  
+
+**Preconditions:**  
+- Admin has exported the artist list.  
+- File is in a supported format.  
+
+**Basic Flow:**  
+1. Admin opens the exported file.  
+2. Admin edits artist details as required.  
+3. Admin saves the modified file.  
+
+**Alternate Flows:**  
+- Admin applies additional filters before making edits.  
+
+**Exception Flows:**  
+- Unsupported file format → system prompts re-export.  
+
+**Postconditions:**  
+- Artist list is successfully modified and ready for use.  
+
+---
+
+## 5. Generate Labels
+**Brief Description:**  
+Admins generate labels for artworks, including artist details and exhibition info.  
+
+**Actors:**  
+- Admin  
+- System  
+
+**Preconditions:**  
+- Admin is logged in.  
+- System contains artwork records.  
+
+**Basic Flow:**  
+1. Admin navigates to **Generate Labels**.  
+2. System displays artworks list.  
+3. Admin selects artworks.  
+4. System generates printable labels.  
+5. Admin downloads labels.  
+
+**Alternate Flows:**  
+- Admin customizes label content before generation.  
+
+**Exception Flows:**  
+- Missing artwork data → error message.  
+
+**Postconditions:**  
+- Labels are successfully generated and ready for use.  
+
+---
+
+## 6. Create New Exhibition
+**Brief Description:**  
+Admins create new exhibitions with event details and participation rules.  
+
+**Actors:**  
+- Admin  
+- System  
+
+**Preconditions:**  
+- Admin is logged in.  
+
+**Basic Flow:**  
+1. Admin navigates to **Create New Exhibition**.  
+2. System displays creation form.  
+3. Admin fills in details (name, location, dates).  
+4. Admin submits form.  
+5. System saves exhibition.  
+
+**Alternate Flows:**  
+- Admin sets participation criteria before saving.  
+- Admin chooses whether exhibition is open/closed for registration immediately.  
+
+**Exception Flows:**  
+- Missing required fields → system prompts completion.  
+
+**Postconditions:**  
+- Exhibition is successfully created and available in the system.  
+
 
 ## Risk Assessment
+
+# 📊 Risk Assessment
+
+| Risk                     | Description                                                                 | Impact / Likelihood     | Mitigation                                                                 | Agile Practice                                                                 |
+|--------------------------|-----------------------------------------------------------------------------|-------------------------|-----------------------------------------------------------------------------|--------------------------------------------------------------------------------|
+| **Admin Out of Reach**   | If the admin is unavailable during critical times, urgent operations (e.g., approving artist profiles) may be delayed. | Impact: High <br> Likelihood: Medium | Implement a backup admin system or automated approval process. Establish escalation protocols. | Address as an Epic/Story during backlog refinement; implement automated admin functions. |
+| **Data Breach**          | Unauthorized access to artist data or artwork submissions.                  | Impact: High <br> Likelihood: Low | Implement encryption and role-based access controls. Regularly audit system security. | Add an Epic for *Improving Security* and include in Sprint Backlog. |
+| **System Downtime**      | Unexpected downtime during critical events like exhibition registration.    | Impact: High <br> Likelihood: Medium | Use load balancing, redundant servers, and version control for rollbacks.   | Include as a high-priority story in Sprint Planning with measurable uptime goals. |
+| **Misaligned User Expectations** | Artists may misunderstand features, leading to dissatisfaction.          | Impact: Medium <br> Likelihood: High | Provide tutorials, walkthroughs, and gather user feedback during Sprint Reviews. | Create user stories for education; collect feedback during Sprint Demo sessions. |
+| **Development Bottlenecks** | Team may face delays due to poor story definition or context switching.     | Impact: Medium <br> Likelihood: Medium | Enforce Work-in-Progress (WIP) limits; split tasks into smaller units with clear DoD. | Apply WIP limits and use Sprint Planning to break down tasks effectively. |
+
 * [Risk Assessment.pdf](https://github.com/user-attachments/files/18867359/Risk.Assessment.pdf)
 
 ***
