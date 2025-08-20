@@ -1,0 +1,14 @@
+# Exhibition Dashboard – Test Cases
+
+| Test ID | Test Description                           | Pre Condition           | Test Steps                                            | Test Data (Inputs)      | Expected Results                                      | Pass / Fail |
+|---------|---------------------------------------------|-------------------------|-------------------------------------------------------|-------------------------|------------------------------------------------------|-------------|
+| TC01    | Happy Path – Exhibitions Load Successfully | Admin logged in         | Navigate to Dashboard                                 | -                       | Exhibitions list with title, date, and status appears | Pass        |
+| TC02    | Empty Exhibition List – No Exhibitions     | No exhibitions in DB    | Load the Dashboard                                    | -                       | 'אין תערוכות' message displayed                       | Pass        |
+| TC03    | Search – Valid Name                        | Exhibitions exist       | Enter valid exhibition name in search and press Enter | Valid exhibition name   | Matching exhibitions displayed                       | Pass        |
+| TC04    | Search – No Match Found                    | Exhibitions exist       | Enter non-existent exhibition name and press Enter    | Invalid exhibition name | No exhibitions shown. Message like 'לא נמצאו תוצאות' | Pass        |
+| TC05    | Edit Button – Valid Exhibition             | Exhibitions listed      | Click 'עריכה' on an exhibition card                  | Valid exhibition ID     | Edit modal opens with correct data                   | Pass        |
+| TC06    | Edit Button – Broken Data Reference        | Corrupted exhibition ID | Click 'עריכה'                                         | Invalid exhibition ID   | Error message shown, modal doesn't open              | Pass        |
+| TC07    | Add Button – Click 'הוספה'                 | User on Dashboard       | Click 'הוספה' button                                 | -                       | Add exhibition modal/form appears                    | Pass        |
+| TC08    | Status Label – Visual Verification         | Exhibitions displayed   | Check status color and label                          | Status label            | ‘פתוחה’ is green, ‘סגורה’ is pink/red                | Pass        |
+| TC09    | Filter – Click סינון                        | Exhibitions exist       | Click filter icon and apply filter                   | Filter by status        | Only filtered exhibitions shown                      | Pass        |
+| TC10    | Unauthorized User Access                   | User not logged in      | Try to access Dashboard page                         | -                       | Redirected to login page or access denied message    | Pass        |
